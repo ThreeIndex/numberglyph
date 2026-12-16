@@ -102,6 +102,7 @@ export default function GameWindow() {
             confidence={step.confidence}
             onAnswer={actions.answer}
             onBack={actions.back}
+            onRestart={actions.playAgain}
             canUndo={answers.length > 0}
           />
         )

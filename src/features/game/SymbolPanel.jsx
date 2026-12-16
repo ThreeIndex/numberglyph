@@ -49,9 +49,10 @@ function NumberGrid({ symbolOf, isExtra }) {
  * @param {number} props.confidence 0–1.
  * @param {(symbol: number) => void} props.onAnswer
  * @param {() => void} props.onBack
+ * @param {() => void} props.onRestart
  * @param {boolean} props.canUndo
  */
-export default function SymbolPanel({ card, confidence, onAnswer, onBack, canUndo }) {
+export default function SymbolPanel({ card, confidence, onAnswer, onBack, onRestart, canUndo }) {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-3 md:flex-row md:items-center md:gap-10">
       <div className="flex w-full flex-1 flex-col gap-3">
@@ -100,7 +101,7 @@ export default function SymbolPanel({ card, confidence, onAnswer, onBack, canUnd
           })}
         </div>
         <div className="flex w-full flex-col items-center gap-2">
-          <Button variant="quiet" size="sm" onClick={onBack}>
+          <Button variant="quiet" size="sm" onClick={canUndo ? onBack : onRestart}>
             ← {canUndo ? SYMBOL_COPY.UNDO : SYMBOL_COPY.RESTART}
           </Button>
           <Badge className="hidden text-center md:inline-flex">{SYMBOL_COPY.KEYBOARD_HINT}</Badge>
