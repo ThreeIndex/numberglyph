@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { DIRECTION, PHASE, STEP, SYMBOL_COUNT } from '@/constants/game.js'
-import { nextStep } from '@/engine/deck.js'
+import { DIRECTION, PHASE, ROUNDS, SYMBOL_COUNT } from '@/constants/game.js'
+import { codesFor, nextStep } from '@/engine/deck.js'
 import { ACTION, createInitialState, gameReducer, isGameState } from '@/hooks/gameReducer.js'
 
 const playing = () => gameReducer(createInitialState(42), { type: ACTION.START })
@@ -38,30 +38,19 @@ describe('gameReducer', () => {
   })
 
   it('rejects answers after the reveal and unavailable symbols on extra cards', () => {
-    let reveal
-    let extra
-    for (let a = 0; a < SYMBOL_COUNT; a += 1) {
-      for (let b = 0; b < SYMBOL_COUNT; b += 1) {
-        for (let c = 0; c < SYMBOL_COUNT; c += 1) {
-          const answers = [a, b, c]
-          const step = nextStep(42, answers)
-          if (step.type === STEP.REVEAL) reveal = answers
-          else extra = answers
-        }
-      }
-    }
+    const reveal = codesFor(42).get(1)
     const revealed = { ...playing(), answers: reveal }
-    expect(gameReducer(revealed, answer(0, 3))).toBe(revealed)
+    expect(gameReducer(revealed, answer(0, ROUNDS))).toBe(revealed)
 
+    const extra = [...reveal]
+    extra[0] = (extra[0] + 1) % SYMBOL_COUNT
     const extraStep = nextStep(42, extra)
-    const narrowed = [...extra, extraStep.card.symbols[0]]
-    const next = nextStep(42, narrowed)
     const unavailable = Array.from({ length: SYMBOL_COUNT }, (_, symbol) => symbol).find(
-      (symbol) => !next.card.symbols.includes(symbol),
+      (symbol) => !extraStep.card.symbols.includes(symbol),
     )
-    const state = { ...playing(), answers: narrowed }
-    expect(gameReducer(state, answer(unavailable, narrowed.length))).toBe(state)
-    expect(gameReducer(state, answer(next.card.symbols[0], narrowed.length))).not.toBe(state)
+    const state = { ...playing(), answers: extra }
+    expect(gameReducer(state, answer(unavailable, extra.length))).toBe(state)
+    expect(gameReducer(state, answer(extraStep.card.symbols[0], extra.length))).not.toBe(state)
   })
 
   it('undoes the last answer, then returns to the intro', () => {

@@ -7,7 +7,7 @@
 /**
  * @typedef {Object} GameState
  * @property {string} phase One of PHASE.
- * @property {number} seed Decides this game's secret symbol trios.
+ * @property {number} seed Decides this game's secret symbol codes.
  * @property {ReadonlyArray<number>} answers The symbol (0–4) tapped in each glance, oldest first.
  * @property {string} direction One of DIRECTION; picks the slide-in animation.
  */

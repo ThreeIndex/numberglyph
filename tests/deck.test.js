@@ -16,14 +16,14 @@ function play(seed, number, misTap = null) {
     const { card } = step
     let symbol = card.symbolOf.get(number)
     if (misTap && card.round === misTap.round) symbol = misTap.symbol
-    if (symbol === undefined) symbol = card.symbols[0]
+    if (symbol === undefined) throw new Error('number is missing from the card')
     answers.push(symbol)
   }
   throw new Error('game did not finish')
 }
 
 describe('symbol deck', () => {
-  it('gives every number its own trio, and each symbol to exactly 20 numbers per round', () => {
+  it('gives every number a distinct code, and each symbol to exactly 20 numbers per round', () => {
     for (const seed of SEEDS.slice(0, 10)) {
       const codes = codesFor(seed)
       expect(new Set([...codes.values()].map((code) => code.join())).size).toBe(NUMBERS.length)
@@ -35,7 +35,7 @@ describe('symbol deck', () => {
     }
   })
 
-  it('reads an honest player in exactly three taps, every number, every time', () => {
+  it('reads an honest player in exactly four taps, every number, every time', () => {
     for (const seed of SEEDS) {
       for (const number of NUMBERS) {
         const result = play(seed, number)
@@ -44,26 +44,22 @@ describe('symbol deck', () => {
     }
   })
 
-  it('recovers from a mis-tap that it senses, in at most two extra looks', () => {
-    let sensed = 0
-    for (const seed of SEEDS.slice(0, 10)) {
+  it('detects and recovers every single main-round mis-tap in at most one extra look', () => {
+    for (const seed of SEEDS.slice(0, 3)) {
       for (const number of NUMBERS) {
         const code = codesFor(seed).get(number)
         for (let round = 0; round < ROUNDS; round += 1) {
           for (let symbol = 0; symbol < SYMBOL_COUNT; symbol += 1) {
             if (symbol === code[round]) continue
             const result = play(seed, number, { round, symbol })
-            if (!result.sensedSlip) continue
-            sensed += 1
+            expect(result.sensedSlip).toBe(true)
             expect(result.number).toBe(number)
-            expect(result.taps).toBeLessThanOrEqual(ROUNDS + 2)
+            expect(result.taps).toBeLessThanOrEqual(ROUNDS + 1)
           }
         }
       }
     }
-    // A mis-tap is sensed when it lands on one of the 25 unused trios: about a quarter of them.
-    expect(sensed).toBeGreaterThan(0)
-  })
+  }, 30000)
 
   it('reshuffles the symbols every game', () => {
     const first = nextStep(SEEDS[0], []).card.symbolOf

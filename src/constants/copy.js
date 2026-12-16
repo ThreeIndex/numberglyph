@@ -15,14 +15,14 @@ export const BRAND = Object.freeze({
 })
 
 export const INTRO_COPY = Object.freeze({
-  EYEBROW: 'One number · Three glances',
+  EYEBROW: 'One number · Four glances',
   TITLE: 'Think of a number. I’ll see it.',
-  BODY: `Any whole number from ${RANGE.MIN} to ${RANGE.MAX}. Three glances, no maths.`,
+  BODY: `Any whole number from ${RANGE.MIN} to ${RANGE.MAX}. Four glances, no maths.`,
   CTA: 'I have my number',
   HINT: 'Press Enter to begin',
 })
 
-const ROMAN = Object.freeze(['I', 'II', 'III'])
+const ROMAN = Object.freeze(['I', 'II', 'III', 'IV'])
 
 export const SYMBOL_COPY = Object.freeze({
   eyebrow: (round) => `Glance ${ROMAN[round] ?? round + 1} of ${ROMAN[ROUNDS - 1]}`,
@@ -65,20 +65,20 @@ export const SCROLL_CUE = 'How does it work?'
 export const INFO_COPY = Object.freeze({
   EYEBROW: 'Open source · The secret, revealed',
   TITLE: 'No magic. Just a clever code.',
-  BODY: 'Numberglyph never sees your number. It sees three taps, and three taps are enough.',
+  BODY: 'Numberglyph never sees your number. It reads your taps instead.',
   METHOD_LABEL: 'How the trick works',
   METHOD: Object.freeze([
     Object.freeze({
-      title: 'A secret trio',
-      body: 'Every number wears one symbol per glance, so it owns a trio of three. The trios are reshuffled every game.',
+      title: 'A secret code',
+      body: 'Every number wears one symbol per glance, giving it a four-symbol code. The codes are reshuffled every game.',
     }),
     Object.freeze({
       title: 'Perfectly mixed',
-      body: `Only the 100 trios whose symbols don’t add up to a multiple of five are used, so each symbol sits on exactly 20 numbers per glance.`,
+      body: 'The codes are chosen so each symbol sits on exactly 20 numbers per glance.',
     }),
     Object.freeze({
-      title: 'Three taps, one number',
-      body: 'Your taps point at exactly one trio. A slip that lands on one of the 25 unused trios is noticed and gets a second look.',
+      title: 'Four taps, one number',
+      body: 'Your taps point at one code. One wrong tap creates an unused code, so extra looks can identify your number.',
     }),
   ]),
   LANES_EYEBROW: 'Open a PR',
