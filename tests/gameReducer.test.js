@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DIRECTION, PHASE } from '@/constants/game.js'
+import { nextStep } from '@/engine/index.js'
 import { ACTION, createInitialState, gameReducer, isGameState } from '@/hooks/gameReducer.js'
 
 const playing = () => gameReducer(createInitialState(42), { type: ACTION.START })
@@ -32,6 +33,18 @@ describe('gameReducer', () => {
     expect(undone.answers).toEqual([])
     expect(undone.direction).toBe(DIRECTION.BACKWARD)
     expect(gameReducer(undone, { type: ACTION.BACK }).phase).toBe(PHASE.INTRO)
+  })
+
+  it('restores the previous round grid when undoing from round two', () => {
+    const seed = 42
+    const firstRound = nextStep(seed, [])
+    const firstAnswer = firstRound.card.symbolOf.get(17)
+    const state = gameReducer(playing(), answer(firstAnswer))
+
+    const undone = gameReducer(state, { type: ACTION.BACK })
+    expect(undone.answers).toEqual([])
+    expect(undone.direction).toBe(DIRECTION.BACKWARD)
+    expect(nextStep(undone.seed, undone.answers)).toEqual(firstRound)
   })
 
   it('resets to a fresh game with a new seed', () => {
