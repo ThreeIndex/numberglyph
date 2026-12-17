@@ -55,6 +55,7 @@ export function useStepKeyboard({ isEnabled, onPick, onNext, onBack }) {
       const { onPick: pick, onNext: next, onBack: back } = handlersRef.current
 
       if (PICK_KEY.test(event.key) && pick) {
+        if (event.repeat) return
         pick(Number(event.key) - 1)
       } else if (FORWARD_KEYS.has(event.key) && next) {
         next()
