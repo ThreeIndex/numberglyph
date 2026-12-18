@@ -7,7 +7,8 @@
  * transition is unit-testable.
  * Layer: hooks (pure part; imported by useGame and by tests).
  */
-import { DIRECTION, MAX_EXTRA_ROUNDS, PHASE, ROUNDS, SYMBOL_COUNT } from '@/constants/game.js'
+import { DIRECTION, MAX_EXTRA_ROUNDS, PHASE, ROUNDS, STEP, SYMBOL_COUNT } from '@/constants/game.js'
+import { nextStep } from '@/engine/index.js'
 
 export const ACTION = Object.freeze({
   START: 'START',
@@ -65,15 +66,20 @@ export function gameReducer(state, action) {
       if (state.phase !== PHASE.INTRO) return state
       return { ...state, phase: PHASE.PLAYING, answers: [], direction: DIRECTION.FORWARD }
 
-    case ACTION.ANSWER:
+    case ACTION.ANSWER: {
       if (
         state.phase !== PHASE.PLAYING ||
         !isSymbol(payload.symbol) ||
+        payload.seed !== state.seed ||
+        payload.round !== state.answers.length ||
         state.answers.length >= MAX_ANSWERS
       ) {
         return state
       }
+      const step = nextStep(state.seed, state.answers)
+      if (step.type !== STEP.CARD || !step.card.symbols.includes(payload.symbol)) return state
       return { ...state, answers: [...state.answers, payload.symbol], direction: DIRECTION.FORWARD }
+    }
 
     case ACTION.BACK:
       if (state.phase !== PHASE.PLAYING) return state

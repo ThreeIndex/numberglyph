@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { DIRECTION, PHASE } from '@/constants/game.js'
+import { DIRECTION, PHASE, ROUNDS, SYMBOL_COUNT } from '@/constants/game.js'
+import { codesFor, nextStep } from '@/engine/deck.js'
 import { ACTION, createInitialState, gameReducer, isGameState } from '@/hooks/gameReducer.js'
 
 const playing = () => gameReducer(createInitialState(42), { type: ACTION.START })
-const answer = (symbol) => ({ type: ACTION.ANSWER, payload: { symbol } })
+const answer = (symbol, round = 0, seed = 42) => ({
+  type: ACTION.ANSWER,
+  payload: { symbol, round, seed },
+})
 
 describe('gameReducer', () => {
   it('starts a game from the intro only', () => {
@@ -13,7 +17,7 @@ describe('gameReducer', () => {
   })
 
   it('records the tapped symbols while playing', () => {
-    const state = gameReducer(gameReducer(playing(), answer(2)), answer(0))
+    const state = gameReducer(gameReducer(playing(), answer(2)), answer(0, 1))
     expect(state.answers).toEqual([2, 0])
     expect(state.direction).toBe(DIRECTION.FORWARD)
   })
@@ -24,6 +28,29 @@ describe('gameReducer', () => {
     expect(gameReducer(state, answer('1'))).toBe(state)
     const intro = createInitialState(1)
     expect(gameReducer(intro, answer(1))).toBe(intro)
+  })
+
+  it('ignores queued answers from an old card or a previous game', () => {
+    const first = gameReducer(playing(), answer(2))
+    expect(gameReducer(first, answer(2))).toBe(first)
+    expect(gameReducer(first, answer(1, 1, 7))).toBe(first)
+    expect(gameReducer(first, answer(1, 1)).answers).toEqual([2, 1])
+  })
+
+  it('rejects answers after the reveal and unavailable symbols on extra cards', () => {
+    const reveal = codesFor(42).get(1)
+    const revealed = { ...playing(), answers: reveal }
+    expect(gameReducer(revealed, answer(0, ROUNDS))).toBe(revealed)
+
+    const extra = [...reveal]
+    extra[0] = (extra[0] + 1) % SYMBOL_COUNT
+    const extraStep = nextStep(42, extra)
+    const unavailable = Array.from({ length: SYMBOL_COUNT }, (_, symbol) => symbol).find(
+      (symbol) => !extraStep.card.symbols.includes(symbol),
+    )
+    const state = { ...playing(), answers: extra }
+    expect(gameReducer(state, answer(unavailable, extra.length))).toBe(state)
+    expect(gameReducer(state, answer(extraStep.card.symbols[0], extra.length))).not.toBe(state)
   })
 
   it('undoes the last answer, then returns to the intro', () => {

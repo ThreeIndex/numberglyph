@@ -18,7 +18,8 @@ const PICK_KEY = /^[1-9]$/
  * @returns {boolean}
  */
 function shouldIgnore(event) {
-  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return true
+  if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey)
+    return true
   const target = event.target
   if (!(target instanceof Element)) return false
   if (

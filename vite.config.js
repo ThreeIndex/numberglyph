@@ -24,7 +24,7 @@ export default defineConfig({
       manifest: {
         name: 'Numberglyph – your number can’t hide',
         short_name: 'Numberglyph',
-        description: 'Think of a number. Three glances. Numberglyph will read it from your mind.',
+        description: 'Think of a number. Four glances. Numberglyph will read it from your mind.',
         theme_color: THEME_COLOR,
         background_color: THEME_COLOR,
         display: 'standalone',

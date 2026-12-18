@@ -40,9 +40,12 @@ export function useGame() {
   const answer = useCallback(
     (symbol) => {
       if (step?.type !== STEP.CARD || !step.card.symbols.includes(symbol)) return
-      dispatch({ type: ACTION.ANSWER, payload: { symbol } })
+      dispatch({
+        type: ACTION.ANSWER,
+        payload: { symbol, seed: state.seed, round: step.card.round },
+      })
     },
-    [dispatch, step],
+    [dispatch, state.seed, step],
   )
   const playAgain = useCallback(
     () => dispatch({ type: ACTION.RESET, payload: { seed: createSeed() } }),
