@@ -111,6 +111,7 @@ export default function GameWindow() {
             number={step.number}
             sensedSlip={step.sensedSlip}
             onPlayAgain={actions.playAgain}
+            onBack={actions.back}
             onRevealChange={setIsRevealed}
           />
         )
