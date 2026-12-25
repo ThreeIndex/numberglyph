@@ -61,6 +61,9 @@ the non-candidates are dimmed and unused symbols are disabled.
   Enter starts and plays again.
 - Every grid cell has an accessible name such as "37, teal circle"; buttons are named
   by colour and shape.
+- Each glance replaces the panel; if that removed the focused button, `useRestoreFocus`
+  moves focus to the new panel's main control (first symbol, start, play again), so
+  keyboard and screen-reader players never land back on the page body.
 - The orb is a `role="meter"`; the question and the reveal use `aria-live`.
 - Every animation is `motion-safe`; with reduced motion the reveal suspense is skipped
   and confetti is hidden.

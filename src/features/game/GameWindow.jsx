@@ -4,12 +4,12 @@
  * presentational.
  * Layer: features/game.
  */
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { BRAND, SCROLL_CUE, SYMBOL_COPY } from '@/constants/copy.js'
 import { DIRECTION, PHASE, STEP, SYMBOL_COUNT } from '@/constants/game.js'
 import { INFO_SECTION_ID } from '@/constants/ui.js'
 import { Button } from '@/components/ui/index.js'
-import { useGame, useStepKeyboard } from '@/hooks/index.js'
+import { useGame, useRestoreFocus, useStepKeyboard } from '@/hooks/index.js'
 import { cn } from '@/lib/cn.js'
 import Confetti from './Confetti.jsx'
 import IntroPanel from './IntroPanel.jsx'
@@ -90,6 +90,9 @@ export default function GameWindow() {
 
   // The key forces a remount per step, which restarts the slide-in animation.
   const panelKey = phase === PHASE.PLAYING ? `${panel}-${answers.length}` : phase
+  const panelRef = useRef(null)
+  // The reveal's buttons only appear after the suspense, so that counts as a change too.
+  useRestoreFocus(panelRef, `${panelKey}:${panel === STEP.REVEAL && isRevealed}`)
 
   function renderPanel() {
     switch (panel) {
@@ -139,7 +142,7 @@ export default function GameWindow() {
       </header>
 
       <main className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 items-center px-5 py-3 md:px-10 md:py-5">
-        <div key={panelKey} className={cn('w-full', SLIDE_CLASSES[direction])}>
+        <div key={panelKey} ref={panelRef} className={cn('w-full', SLIDE_CLASSES[direction])}>
           {renderPanel()}
         </div>
       </main>

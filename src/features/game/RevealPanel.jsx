@@ -62,7 +62,7 @@ export default function RevealPanel({ number, sensedSlip, onPlayAgain, onBack, o
         {sensedSlip ? REVEAL_COPY.SLIP : REVEAL_COPY.HONEST}
       </p>
       <div className="flex flex-col items-center gap-2">
-        <Button size="lg" onClick={onPlayAgain}>
+        <Button size="lg" onClick={onPlayAgain} data-autofocus>
           {REVEAL_COPY.PLAY_AGAIN}
         </Button>
         <Button variant="quiet" size="sm" onClick={onBack} aria-keyshortcuts="ArrowLeft">

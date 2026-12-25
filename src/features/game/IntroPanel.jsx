@@ -23,7 +23,12 @@ export default function IntroPanel({ onStart }) {
         </h1>
         <p className="max-w-xl text-lg text-pretty text-muted">{INTRO_COPY.BODY}</p>
         <div className="flex flex-col items-center gap-2 md:items-start">
-          <Button size="lg" onClick={onStart} className="motion-safe:animate-pulse-ring">
+          <Button
+            size="lg"
+            onClick={onStart}
+            data-autofocus
+            className="motion-safe:animate-pulse-ring"
+          >
             {INTRO_COPY.CTA}
           </Button>
           <Badge className="hidden md:inline-flex">{INTRO_COPY.HINT}</Badge>

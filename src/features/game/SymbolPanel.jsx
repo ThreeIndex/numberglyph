@@ -83,6 +83,7 @@ export default function SymbolPanel({ card, confidence, onAnswer, onBack, canUnd
                 key={color.key}
                 type="button"
                 disabled={!isAvailable}
+                data-autofocus={symbol === card.symbols[0] || undefined}
                 onClick={() => onAnswer(symbol)}
                 aria-keyshortcuts={String(symbol + 1)}
                 aria-label={SYMBOL_COPY.symbolName(color)}
