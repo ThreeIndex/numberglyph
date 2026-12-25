@@ -49,9 +49,10 @@ function NumberGrid({ symbolOf, isExtra }) {
  * @param {number} props.confidence 0–1.
  * @param {(symbol: number) => void} props.onAnswer
  * @param {() => void} props.onBack
+ * @param {() => void} props.onRestart A fresh game, for when there is no tap to undo.
  * @param {boolean} props.canUndo
  */
-export default function SymbolPanel({ card, confidence, onAnswer, onBack, canUndo }) {
+export default function SymbolPanel({ card, confidence, onAnswer, onBack, onRestart, canUndo }) {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-3 md:flex-row md:items-center md:gap-10">
       <div className="flex w-full flex-1 flex-col gap-3">
@@ -59,10 +60,7 @@ export default function SymbolPanel({ card, confidence, onAnswer, onBack, canUnd
           <Badge tone={card.isExtra ? 'coral' : 'volt'}>
             {card.isExtra ? SYMBOL_COPY.EXTRA_EYEBROW : SYMBOL_COPY.eyebrow(card.round)}
           </Badge>
-          <h2
-            aria-live="polite"
-            className="font-display text-xl leading-tight font-extrabold text-balance text-field md:text-3xl"
-          >
+          <h2 className="font-display text-xl leading-tight font-extrabold text-balance text-field md:text-3xl">
             {card.isExtra ? SYMBOL_COPY.EXTRA_QUESTION : SYMBOL_COPY.QUESTION}
           </h2>
         </div>
@@ -83,6 +81,7 @@ export default function SymbolPanel({ card, confidence, onAnswer, onBack, canUnd
                 key={color.key}
                 type="button"
                 disabled={!isAvailable}
+                data-autofocus={symbol === card.symbols[0] || undefined}
                 onClick={() => onAnswer(symbol)}
                 aria-keyshortcuts={String(symbol + 1)}
                 aria-label={SYMBOL_COPY.symbolName(color)}
@@ -100,7 +99,7 @@ export default function SymbolPanel({ card, confidence, onAnswer, onBack, canUnd
           })}
         </div>
         <div className="flex w-full flex-col items-center gap-2">
-          <Button variant="quiet" size="sm" onClick={onBack}>
+          <Button variant="quiet" size="sm" onClick={canUndo ? onBack : onRestart}>
             ← {canUndo ? SYMBOL_COPY.UNDO : SYMBOL_COPY.RESTART}
           </Button>
           <Badge className="hidden text-center md:inline-flex">{SYMBOL_COPY.KEYBOARD_HINT}</Badge>

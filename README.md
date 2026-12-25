@@ -53,11 +53,13 @@ The numbers 1 to 100 sit in a tidy grid, each wearing a coloured symbol. You fin
 <img src="docs/images/glance.png" alt="A glance: the 1 to 100 grid with every number wearing a coloured symbol, and five symbol buttons on the right" width="920" />
 </div>
 
-**Glance I, II, III**: the grid is reshuffled each time. Find your number, tap the symbol it wears, or press keys 1 to 5. Got one wrong? Undo the last tap.
+**Glance I, II, III**: the grid is reshuffled each time. Find your number, tap the symbol it wears, or press keys 1 to 5. Got one wrong? Undo the last tap, even after the reveal.
 
 **The orb** gets warmer with every glance, so you can feel it closing in.
 
-**The reveal** pauses to focus, then names your number. If one of your taps slipped, it often notices and asks for one more look before it answers.
+**The reveal** pauses to focus, then names your number. If one of your taps slipped, it often notices and asks for one more look before it answers. Wrong number? **Did I miss?** opens a GitHub issue already filled in with the game's seed and your taps, so it can be replayed exactly.
+
+**Sound and haptics**: every symbol plays its own note, the reveal plays a chime, and phones give a light buzz. One **Sound** switch in the header turns it all off, and it remembers your choice.
 
 <div align="center">
 <img src="docs/images/reveal.png" alt="Reveal: You are thinking of 37, in large glowing letters" width="920" />
@@ -148,13 +150,13 @@ No. No model, no download, no server. One small file of plain maths.
 Nowhere. You never type it, and the game only remembers your taps in this browser tab.
 
 **What if I tap the wrong symbol?**  
-Undo it with the button or the ← key. If you don’t notice, there is about a one in four chance Numberglyph catches it and asks for another look. Otherwise it will guess wrong.
+Undo it with the button or the ← key, even after the reveal. If you don’t notice, there is about a one in four chance Numberglyph catches it and asks for another look. Otherwise it will guess wrong: tap **Did I miss?** to report it in one click.
 
 **Why not a bigger range?**  
 Five symbols over three glances give 125 trios, and 100 of them keep the grid balanced. Bigger ranges need more symbols or more glances. That’s an open [lane](#drop-yours).
 
 **Can I play with a keyboard?**  
-Yes. Enter starts, keys 1 to 5 pick a symbol, and ← undoes.
+Yes. Enter starts, keys 1 to 5 pick a symbol, and ← undoes. Holding a key down counts as one press, focus follows you from glance to glance, and screen readers announce each glance and the reveal.
 
 **How do I contribute?**  
 [Drop yours](#drop-yours).
@@ -171,7 +173,7 @@ A magic trick gets better when more people try to break it. Sharper grids, bigge
 | Bigger ranges or more symbols               | `src/constants/game.js` and the engine        |
 | Sound, haptics, accessibility, translations | `src/features/` and `src/constants/copy.js`   |
 | UI, tests, or docs improvements             | Open a focused pull request                   |
-| A game where it guessed wrong               | Open an issue with the number and your taps   |
+| A game where it guessed wrong               | Tap **Did I miss?** on the reveal             |
 
 `npm run format`, `npm run lint` and `npm test` must pass, and the engine stays pure.
 

@@ -10,18 +10,22 @@ import { createSeed } from '@/lib/rng.js'
 import { ACTION, createInitialState, gameReducer, isGameState } from './gameReducer.js'
 import { usePersistedReducer } from './usePersistedReducer.js'
 
+const NO_CUES = Object.freeze({ tap: () => {}, undo: () => {} })
+
 function createFreshGame() {
   return createInitialState(createSeed())
 }
 
 /**
+ * @param {{ tap: (symbol: number) => void, undo: () => void }} [cues] Sound and haptics
+ *   for accepted taps and undos, so keyboard and pointer play sound the same.
  * @returns {{
  *   state: object,
  *   step: import('@/engine/deck.js').Step | null,
  *   actions: Record<string, Function>,
  * }}
  */
-export function useGame() {
+export function useGame(cues = NO_CUES) {
   const [state, dispatch] = usePersistedReducer(
     gameReducer,
     STORAGE_KEY,
@@ -36,13 +40,17 @@ export function useGame() {
   )
 
   const start = useCallback(() => dispatch({ type: ACTION.START }), [dispatch])
-  const back = useCallback(() => dispatch({ type: ACTION.BACK }), [dispatch])
+  const back = useCallback(() => {
+    if (state.phase === PHASE.PLAYING) cues.undo()
+    dispatch({ type: ACTION.BACK })
+  }, [cues, dispatch, state.phase])
   const answer = useCallback(
     (symbol) => {
       if (step?.type !== STEP.CARD || !step.card.symbols.includes(symbol)) return
+      cues.tap(symbol)
       dispatch({ type: ACTION.ANSWER, payload: { symbol } })
     },
-    [dispatch, step],
+    [cues, dispatch, step],
   )
   const playAgain = useCallback(
     () => dispatch({ type: ACTION.RESET, payload: { seed: createSeed() } }),

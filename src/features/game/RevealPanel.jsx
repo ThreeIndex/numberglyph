@@ -4,7 +4,7 @@
  * Layer: features/game.
  */
 import { useEffect, useState } from 'react'
-import { REVEAL_COPY } from '@/constants/copy.js'
+import { REPORT_COPY, REVEAL_COPY, SYMBOL_COPY } from '@/constants/copy.js'
 import { TIMING_MS } from '@/constants/game.js'
 import { Badge, Button } from '@/components/ui/index.js'
 import { useReducedMotion } from '@/hooks/index.js'
@@ -15,9 +15,18 @@ import MindOrb from './MindOrb.jsx'
  * @param {number} props.number
  * @param {boolean} props.sensedSlip
  * @param {() => void} props.onPlayAgain
+ * @param {() => void} props.onBack Drops the last tap, back to the final glance.
+ * @param {string} props.reportUrl Opens a pre-filled "wrong guess" issue on GitHub.
  * @param {(isRevealed: boolean) => void} props.onRevealChange Lets the stage start confetti.
  */
-export default function RevealPanel({ number, sensedSlip, onPlayAgain, onRevealChange }) {
+export default function RevealPanel({
+  number,
+  sensedSlip,
+  onPlayAgain,
+  onBack,
+  reportUrl,
+  onRevealChange,
+}) {
   const prefersReducedMotion = useReducedMotion()
   const [isRevealed, setIsRevealed] = useState(prefersReducedMotion)
 
@@ -31,9 +40,13 @@ export default function RevealPanel({ number, sensedSlip, onPlayAgain, onRevealC
     onRevealChange(isRevealed)
   }, [isRevealed, onRevealChange])
 
+  // The stage keeps its own copy of isRevealed; clear it on unmount (undo, play again) so
+  // the next reveal never starts with confetti and shortcuts already on.
+  useEffect(() => () => onRevealChange(false), [onRevealChange])
+
   if (!isRevealed) {
     return (
-      <div aria-live="polite" className="flex flex-col items-center gap-6">
+      <div className="flex flex-col items-center gap-6">
         <MindOrb confidence={1} size="lg" showMood={false} />
         <Badge tone="volt" as="p">
           {REVEAL_COPY.FOCUSING}
@@ -43,10 +56,7 @@ export default function RevealPanel({ number, sensedSlip, onPlayAgain, onRevealC
   }
 
   return (
-    <div
-      aria-live="polite"
-      className="mx-auto flex max-w-xl flex-col items-center gap-[clamp(0.75rem,3dvh,2rem)] text-center"
-    >
+    <div className="mx-auto flex max-w-xl flex-col items-center gap-[clamp(0.75rem,3dvh,2rem)] text-center">
       <Badge tone="volt" shape="chip" as="p">
         {REVEAL_COPY.EYEBROW}
       </Badge>
@@ -57,10 +67,16 @@ export default function RevealPanel({ number, sensedSlip, onPlayAgain, onRevealC
         {sensedSlip ? REVEAL_COPY.SLIP : REVEAL_COPY.HONEST}
       </p>
       <div className="flex flex-col items-center gap-2">
-        <Button size="lg" onClick={onPlayAgain}>
+        <Button size="lg" onClick={onPlayAgain} data-autofocus>
           {REVEAL_COPY.PLAY_AGAIN}
         </Button>
+        <Button variant="quiet" size="sm" onClick={onBack} aria-keyshortcuts="ArrowLeft">
+          ← {SYMBOL_COPY.UNDO}
+        </Button>
         <Badge className="hidden md:inline-flex">{REVEAL_COPY.KEYBOARD_HINT}</Badge>
+        <Button variant="quiet" size="sm" href={reportUrl} target="_blank" rel="noreferrer">
+          {REPORT_COPY.LINK} <span aria-hidden="true">↗</span>
+        </Button>
       </div>
     </div>
   )
