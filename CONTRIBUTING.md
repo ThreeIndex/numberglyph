@@ -34,7 +34,7 @@ The engine in `src/engine/deck.js` stays pure: no browser APIs, no side effects,
 
 ## Reporting a wrong guess
 
-Open an issue with the number you had in mind and the symbols you tapped in each glance.
+Tap **Did I miss? Report this reading** on the reveal. It opens a new issue already filled in with your taps and the game's seed; add the number you had in mind and submit. The seed and taps replay the exact game: `nextStep(seed, taps)` in `src/engine/deck.js`.
 
 ## Security
 

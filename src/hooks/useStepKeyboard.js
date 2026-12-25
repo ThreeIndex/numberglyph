@@ -10,6 +10,18 @@ const BACK_KEYS = new Set(['Backspace', 'ArrowLeft'])
 const PICK_KEY = /^[1-9]$/
 
 /**
+ * True for presses that are never shortcuts: a held key's auto-repeat (holding 1 would
+ * otherwise answer every glance, holding ← would undo every tap) and modifier chords
+ * such as Ctrl+R that belong to the browser.
+ *
+ * @param {Pick<KeyboardEvent, 'repeat' | 'altKey' | 'ctrlKey' | 'metaKey'>} event
+ * @returns {boolean}
+ */
+export function isRepeatOrChord(event) {
+  return event.repeat || event.altKey || event.ctrlKey || event.metaKey
+}
+
+/**
  * True when the key press belongs to something else: a text field the user is typing
  * in, or a focused button/link where Enter already triggers a native click (handling it
  * here too would fire the action twice).
@@ -18,7 +30,7 @@ const PICK_KEY = /^[1-9]$/
  * @returns {boolean}
  */
 function shouldIgnore(event) {
-  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return true
+  if (event.defaultPrevented || isRepeatOrChord(event)) return true
   const target = event.target
   if (!(target instanceof Element)) return false
   if (

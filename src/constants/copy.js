@@ -29,6 +29,9 @@ export const SYMBOL_COPY = Object.freeze({
   EXTRA_EYEBROW: 'One more look',
   QUESTION: 'What is your number wearing?',
   EXTRA_QUESTION: 'Something flickered. Is your number lit? What is it wearing now?',
+  /** Numbered, so a second extra look is announced even though its question repeats. */
+  extraAnnouncement: (look) =>
+    `One more look, ${look}. Something flickered. Is your number lit? What is it wearing now?`,
   GRID_LABEL: 'The numbers 1 to 100',
   CHOICES_LABEL: 'The symbol your number wears',
   symbolName: (color) => `${color.label} ${color.shape.toLowerCase()}`,
@@ -58,6 +61,21 @@ export const REVEAL_COPY = Object.freeze({
   SLIP: 'Your eyes slipped once. I saw straight through it.',
   PLAY_AGAIN: 'Read my mind again',
   KEYBOARD_HINT: 'Enter to play again · ← undo',
+})
+
+/** The "Did I miss?" report. The link stays in character; the issue itself is plain. */
+export const REPORT_COPY = Object.freeze({
+  LINK: 'Did I miss? Report this reading',
+  title: (number) => `Wrong guess: Numberglyph said ${number}`,
+  said: (number) => `Numberglyph said **${number}**, but that was not my number.`,
+  NUMBER_PROMPT: '<!-- Type the number you had in mind -->',
+  DEVICE_PROMPT: '<!-- For example: Safari on iPhone 15 -->',
+})
+
+export const FEEDBACK_COPY = Object.freeze({
+  LABEL: 'Sound',
+  ON: 'On',
+  OFF: 'Off',
 })
 
 export const SCROLL_CUE = 'How does it work?'

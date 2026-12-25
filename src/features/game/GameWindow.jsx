@@ -4,17 +4,19 @@
  * presentational.
  * Layer: features/game.
  */
-import { useRef, useState } from 'react'
-import { BRAND, SCROLL_CUE, SYMBOL_COPY } from '@/constants/copy.js'
+import { useEffect, useRef, useState } from 'react'
+import { BRAND, FEEDBACK_COPY, SCROLL_CUE, SYMBOL_COPY } from '@/constants/copy.js'
 import { DIRECTION, PHASE, STEP, SYMBOL_COUNT } from '@/constants/game.js'
 import { INFO_SECTION_ID } from '@/constants/ui.js'
 import { Button } from '@/components/ui/index.js'
-import { useGame, useRestoreFocus, useStepKeyboard } from '@/hooks/index.js'
+import { useFeedback, useGame, useRestoreFocus, useStepKeyboard } from '@/hooks/index.js'
 import { cn } from '@/lib/cn.js'
 import Confetti from './Confetti.jsx'
 import IntroPanel from './IntroPanel.jsx'
 import RevealPanel from './RevealPanel.jsx'
 import SymbolPanel from './SymbolPanel.jsx'
+import { announcementFor } from './announcement.js'
+import { wrongGuessReportUrl } from './wrongGuessReport.js'
 
 const SLIDE_CLASSES = Object.freeze({
   [DIRECTION.FORWARD]: 'motion-safe:animate-slide-in-right',
@@ -58,6 +60,24 @@ function Wordmark() {
   )
 }
 
+/** A switch, so assistive tech reads one stable name ("Sound") plus its on/off state. */
+function SoundToggle({ isEnabled, onToggle }) {
+  return (
+    <Button variant="quiet" size="sm" role="switch" aria-checked={isEnabled} onClick={onToggle}>
+      {FEEDBACK_COPY.LABEL}
+      <span
+        aria-hidden="true"
+        className={cn(
+          'rounded-full border px-2 py-0.5 text-[10px]',
+          isEnabled ? 'border-volt text-volt' : 'border-field/25 text-muted',
+        )}
+      >
+        {isEnabled ? FEEDBACK_COPY.ON : FEEDBACK_COPY.OFF}
+      </span>
+    </Button>
+  )
+}
+
 function ScrollCue() {
   return (
     <a
@@ -73,11 +93,19 @@ function ScrollCue() {
 }
 
 export default function GameWindow() {
-  const { state, step, actions } = useGame()
+  const feedback = useFeedback()
+  const { state, step, actions } = useGame(feedback)
   const { phase, answers, direction } = state
   const [isRevealed, setIsRevealed] = useState(false)
 
   const panel = phase === PHASE.PLAYING ? step.type : phase
+  const isNumberShown = panel === STEP.REVEAL && isRevealed
+
+  const { reveal: playReveal } = feedback
+  useEffect(() => {
+    if (isNumberShown) playReveal()
+  }, [isNumberShown, playReveal])
+
   const keyboardByPanel = {
     [PHASE.INTRO]: { onNext: actions.start },
     [STEP.CARD]: {
@@ -92,7 +120,7 @@ export default function GameWindow() {
   const panelKey = phase === PHASE.PLAYING ? `${panel}-${answers.length}` : phase
   const panelRef = useRef(null)
   // The reveal's buttons only appear after the suspense, so that counts as a change too.
-  useRestoreFocus(panelRef, `${panelKey}:${panel === STEP.REVEAL && isRevealed}`)
+  useRestoreFocus(panelRef, `${panelKey}:${isNumberShown}`)
 
   function renderPanel() {
     switch (panel) {
@@ -105,6 +133,7 @@ export default function GameWindow() {
             confidence={step.confidence}
             onAnswer={actions.answer}
             onBack={actions.back}
+            onRestart={actions.playAgain}
             canUndo={answers.length > 0}
           />
         )
@@ -115,6 +144,7 @@ export default function GameWindow() {
             sensedSlip={step.sensedSlip}
             onPlayAgain={actions.playAgain}
             onBack={actions.back}
+            reportUrl={wrongGuessReportUrl({ seed: state.seed, answers, number: step.number })}
             onRevealChange={setIsRevealed}
           />
         )
@@ -130,15 +160,21 @@ export default function GameWindow() {
     >
       <Backdrop />
       {/* Lives at stage level: the panel wrapper's slide transform would otherwise clip it. */}
-      {panel === STEP.REVEAL && isRevealed && <Confetti />}
+      {isNumberShown && <Confetti />}
+      <p aria-live="polite" aria-atomic="true" className="sr-only">
+        {announcementFor({ panel, step, isNumberShown })}
+      </p>
 
       <header className="mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between gap-4 px-5 pt-4 md:px-10 md:pt-6">
         <Wordmark />
-        {phase !== PHASE.INTRO && (
-          <Button variant="quiet" size="sm" onClick={actions.playAgain}>
-            {SYMBOL_COPY.RESTART}
-          </Button>
-        )}
+        <div className="flex items-center gap-1">
+          <SoundToggle isEnabled={feedback.isEnabled} onToggle={feedback.toggle} />
+          {phase !== PHASE.INTRO && (
+            <Button variant="quiet" size="sm" onClick={actions.playAgain}>
+              {SYMBOL_COPY.RESTART}
+            </Button>
+          )}
+        </div>
       </header>
 
       <main className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 items-center px-5 py-3 md:px-10 md:py-5">

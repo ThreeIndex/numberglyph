@@ -64,7 +64,19 @@ the non-candidates are dimmed and unused symbols are disabled.
 - Each glance replaces the panel; if that removed the focused button, `useRestoreFocus`
   moves focus to the new panel's main control (first symbol, start, play again), so
   keyboard and screen-reader players never land back on the page body.
-- The orb is a `role="meter"`; the question and the reveal use `aria-live`.
+- The orb is a `role="meter"`. One `aria-live` region at stage level (`announcement.js`)
+  announces each glance, the suspense and the number; panels remount per glance, and a
+  live region mounted with its text is often not read out.
+- Held keys auto-repeat; repeats are ignored, so holding 1 or ← acts once.
+
+## Feedback and reports
+
+- `useFeedback` plays synthesised tones (`lib/audio.js`, Web Audio, no files) and short
+  vibrations for taps, undo and the reveal. One switch (`role="switch"`) turns both off;
+  the choice is kept in localStorage. Every cue is best effort and silent when blocked.
+- `wrongGuessReport.js` builds the "Did I miss?" link: a GitHub new-issue URL filled in
+  with the seed and taps, mirroring the bug report template. Nothing is sent until the
+  player submits on GitHub.
 - Every animation is `motion-safe`; with reduced motion the reveal suspense is skipped
   and confetti is hidden.
 
@@ -77,3 +89,7 @@ the non-candidates are dimmed and unused symbols are disabled.
     ends on the right number within two extra looks;
   - grids reshuffle per seed, results are deterministic, and any taps end in range.
 - `tests/gameReducer.test.js`: the state machine.
+- `tests/undoOnReveal.test.js`: undo from a reveal returns to the exact final glance.
+- `tests/wrongGuessReport.test.js`: the report URL, and that its seed and taps replay the game.
+- `tests/announcement.test.js`, `tests/useRestoreFocus.test.js`, `tests/useStepKeyboard.test.js`,
+  `tests/audio.test.js`: live-region text, focus, key repeat, and the tone scheduler.
