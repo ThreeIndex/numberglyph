@@ -57,7 +57,7 @@ export const REVEAL_COPY = Object.freeze({
   HONEST: 'Read from the stars alone.',
   SLIP: 'Your eyes slipped once. I saw straight through it.',
   PLAY_AGAIN: 'Read my mind again',
-  KEYBOARD_HINT: 'Press Enter to play again',
+  KEYBOARD_HINT: 'Enter to play again · ← undo',
 })
 
 export const SCROLL_CUE = 'How does it work?'

@@ -57,7 +57,8 @@ the non-candidates are dimmed and unused symbols are disabled.
 
 ## Accessibility
 
-- Keys 1–5 pick a symbol, ← undoes, Enter starts and plays again.
+- Keys 1–5 pick a symbol, ← undoes (on the reveal too, which also has an undo button),
+  Enter starts and plays again.
 - Every grid cell has an accessible name such as "37, teal circle"; buttons are named
   by colour and shape.
 - The orb is a `role="meter"`; the question and the reveal use `aria-live`.

@@ -53,7 +53,7 @@ The numbers 1 to 100 sit in a tidy grid, each wearing a coloured symbol. You fin
 <img src="docs/images/glance.png" alt="A glance: the 1 to 100 grid with every number wearing a coloured symbol, and five symbol buttons on the right" width="920" />
 </div>
 
-**Glance I, II, III**: the grid is reshuffled each time. Find your number, tap the symbol it wears, or press keys 1 to 5. Got one wrong? Undo the last tap.
+**Glance I, II, III**: the grid is reshuffled each time. Find your number, tap the symbol it wears, or press keys 1 to 5. Got one wrong? Undo the last tap, even after the reveal.
 
 **The orb** gets warmer with every glance, so you can feel it closing in.
 
