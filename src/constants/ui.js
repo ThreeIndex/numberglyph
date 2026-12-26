@@ -7,8 +7,8 @@
 export const INFO_SECTION_ID = 'contribute'
 
 export const LINKS = Object.freeze({
-  REPOSITORY: 'https://github.com/threeindex/numberglyph',
-  ISSUES: 'https://github.com/threeindex/numberglyph/issues',
+  REPOSITORY: 'https://github.com/ThreeIndex-Solutions/numberglyph',
+  ISSUES: 'https://github.com/ThreeIndex-Solutions/numberglyph/issues',
 })
 
 export const CONFETTI = Object.freeze({

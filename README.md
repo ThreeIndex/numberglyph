@@ -14,7 +14,7 @@
 **Your number can’t hide.**  
 Think of a number from 1 to 100. Tap the symbol it wears, three times. Numberglyph names it.
 
-### [Play it now](https://threeindex.github.io/numberglyph/)
+### [Play it now](https://threeindex-solutions.github.io/numberglyph/)
 
 A free, open-source mind-reading number game that runs in your browser. No sign-up, no tracking, no server.
 

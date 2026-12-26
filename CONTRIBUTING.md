@@ -7,7 +7,7 @@ Thanks for helping out. Bug reports, ideas and pull requests are all welcome.
 Requires Node 20 or newer.
 
 ```bash
-git clone https://github.com/threeindex/numberglyph.git
+git clone https://github.com/ThreeIndex-Solutions/numberglyph.git
 cd numberglyph
 npm install
 npm run dev

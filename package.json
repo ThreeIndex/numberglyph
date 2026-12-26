@@ -19,13 +19,13 @@
   ],
   "license": "MIT",
   "author": "ThreeIndex Solutions <git@threeindex.com>",
-  "homepage": "https://github.com/threeindex/numberglyph#readme",
+  "homepage": "https://github.com/ThreeIndex-Solutions/numberglyph#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/threeindex/numberglyph.git"
+    "url": "git+https://github.com/ThreeIndex-Solutions/numberglyph.git"
   },
   "bugs": {
-    "url": "https://github.com/threeindex/numberglyph/issues"
+    "url": "https://github.com/ThreeIndex-Solutions/numberglyph/issues"
   },
   "engines": {
     "node": ">=20"

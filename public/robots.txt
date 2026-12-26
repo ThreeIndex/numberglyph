@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://threeindex.github.io/numberglyph/sitemap.xml
+Sitemap: https://threeindex-solutions.github.io/numberglyph/sitemap.xml
